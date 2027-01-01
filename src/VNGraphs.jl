@@ -1,6 +1,6 @@
 module VNGraphs
 
-export VNGraph
+export VNGraph, VNAlgorithm
 
 import Graphs
 

@@ -60,9 +60,28 @@ julia> has_edge(g, 1, 2)
 true
 
 julia> neighbors(g, 2)
-3-element Vector{UInt32}:
+2-element Vector{UInt32}:
  1
- 2
  3
+```
+
+## Coloring algorithms
+
+`VNAlgorithm` selects the exact vertex- and edge-coloring algorithms provided
+by `very_nauty`. Its optional `timeout` is expressed in seconds of process CPU
+time; zero means no timeout. A timeout that prevents an exact result is reported
+as an error.
+
+The methods extend the shared `Graphs.chromatic_number(g, alg)` and
+`Graphs.edge_chromatic_number(g, alg)` declarations when those declarations
+are available in the installed Graphs.jl version. The Graphs.jl coloring API is
+being coordinated in [JuliaGraphs/Graphs.jl#529](https://github.com/JuliaGraphs/Graphs.jl/pull/529).
+
+```julia
+using Graphs, VNGraphs
+
+g = cycle_graph(5)
+chi = Graphs.chromatic_number(g, VNAlgorithm())
+chi_edge = Graphs.edge_chromatic_number(g, VNAlgorithm(timeout=10))
 ```
 

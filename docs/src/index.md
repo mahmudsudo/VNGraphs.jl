@@ -60,8 +60,8 @@ julia> (nv(g), ne(g), collect(vertices(g)))
 julia> has_edge(g, 1, 2)
 true
 
-julia> neighbors(g, 2)
-2-element Vector{UInt32}:
+julia> collect(Int, neighbors(g, 2))
+2-element Vector{Int64}:
  1
  3
 ```

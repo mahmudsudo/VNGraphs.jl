@@ -6,6 +6,7 @@ that type with the Graphs.jl graph interface.
 
 ```@docs
 VNGraphs.VNGraph
+VNGraphs.VNAlgorithm
 ```
 
 ## Convert a graph

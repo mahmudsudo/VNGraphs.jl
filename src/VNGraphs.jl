@@ -5,6 +5,7 @@ export VNGraph
 import Graphs
 
 include("libvery_nauty.jl")
+include("coloring.jl")
 
 """Thin wrapper around the graph structure provided by the `very_nauty` C graph library."""
 mutable struct VNGraph <: Graphs.SimpleGraphs.AbstractSimpleGraph{Cuint}

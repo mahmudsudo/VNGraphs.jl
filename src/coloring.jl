@@ -3,7 +3,7 @@
 
 Select the exact coloring algorithms implemented by `very_nauty`.
 
-The `timeout` is a non-negative number of seconds of process CPU time.
+The `timeout` is a non-negative integer number of seconds of process CPU time.
 A value of zero disables the timeout. If the native solver reaches a nonzero
 timeout before finding an exact answer, the Graphs.jl method throws an error
 rather than presenting an incomplete result as exact.

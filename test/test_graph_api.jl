@@ -117,3 +117,26 @@ end
     @test Graphs.SimpleGraph(VNGraph(with_loop)) == with_loop
     @test_throws ArgumentError VNGraph(SimpleDiGraph(3))
 end
+
+@testitem "very_nauty coloring algorithms" begin
+    using VNGraphs
+    using Graphs
+    using Test
+
+    g = VNGraph(path_graph(4))
+    @test VNGraphs.graph_chromatic_number(g, 0) == 2
+    @test VNGraphs.graph_check_coloring(g) == 1
+
+    edge_graph = VNGraph(path_graph(4))
+    @test VNGraphs.graph_edge_chromatic_number(edge_graph, 0) == 2
+
+    @test_throws ArgumentError VNAlgorithm(timeout=-1)
+
+    if isdefined(Graphs, :chromatic_number)
+        @test Graphs.chromatic_number(path_graph(4), VNAlgorithm()) == 2
+    end
+    if isdefined(Graphs, :edge_chromatic_number)
+        @test Graphs.edge_chromatic_number(path_graph(4), VNAlgorithm()) == 2
+    end
+    @test_throws ArgumentError VNGraphs._chromatic_number(SimpleDiGraph(3), VNAlgorithm())
+end
